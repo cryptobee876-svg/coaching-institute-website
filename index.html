@@ -1,0 +1,1787 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>[ACADEMY_NAME] — Rajahmundry's Premier Coaching Academy</title>
+  <meta name="description" content="[TAGLINE] Admissions open for [ACADEMIC_YEAR] Batch. Expert tutoring for Foundation, Intermediate, and Competitive Exams (EAMCET / JEE / NEET).">
+  
+  <!-- Preconnect and Load Google Fonts (Poppins & Inter) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+  
+  <style>
+    /* -------------------------------------------------------------
+       CSS VARIABLES & RESET
+       ------------------------------------------------------------- */
+    :root {
+      --navy: #0B2545;
+      --navy-light: #133A65;
+      --crimson: #A61E2D;
+      --crimson-hover: #8D1724;
+      --gold: #D4A017;
+      --gold-dark: #B5840F;
+      --gold-light: #FFF9E6;
+      --gray-dark: #4A5568;
+      --gray-medium: #718096;
+      --gray-light: #F7F8FA;
+      --gray-border: #E2E8F0;
+      --white: #FFFFFF;
+      
+      --font-heading: 'Poppins', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      
+      --shadow-sm: 0 1px 3px rgba(11, 37, 69, 0.05);
+      --shadow-md: 0 4px 6px -1px rgba(11, 37, 69, 0.08), 0 2px 4px -1px rgba(11, 37, 69, 0.04);
+      --shadow-lg: 0 10px 15px -3px rgba(11, 37, 69, 0.1), 0 4px 6px -2px rgba(11, 37, 69, 0.05);
+      
+      --transition: all 0.25s ease-in-out;
+      --max-width: 1200px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: var(--font-body);
+      color: var(--gray-dark);
+      background-color: var(--white);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: var(--font-heading);
+      color: var(--navy);
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    p {
+      margin-bottom: 1rem;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+      transition: var(--transition);
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* -------------------------------------------------------------
+       UTILITY CLASSES
+       ------------------------------------------------------------- */
+    .container {
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    .section {
+      padding: 5rem 0;
+    }
+
+    .section-bg-light {
+      background-color: var(--gray-light);
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 3.5rem auto;
+    }
+
+    .section-title {
+      font-size: 2.25rem;
+      margin-bottom: 1rem;
+      position: relative;
+      padding-bottom: 1rem;
+    }
+
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60px;
+      height: 4px;
+      background-color: var(--crimson);
+      border-radius: 2px;
+    }
+
+    .section-subtitle {
+      font-size: 1.125rem;
+      color: var(--gray-medium);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-heading);
+      font-weight: 600;
+      padding: 0.875rem 1.75rem;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: var(--transition);
+      font-size: 0.95rem;
+      border: 2px solid transparent;
+      gap: 0.5rem;
+    }
+
+    .btn-primary {
+      background-color: var(--crimson);
+      color: var(--white);
+    }
+
+    .btn-primary:hover, .btn-primary:focus {
+      background-color: var(--crimson-hover);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      border-color: var(--navy);
+      color: var(--navy);
+    }
+
+    .btn-outline:hover, .btn-outline:focus {
+      background-color: var(--navy);
+      color: var(--white);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .btn-sm {
+      padding: 0.5rem 1rem;
+      font-size: 0.85rem;
+      border-radius: 4px;
+    }
+
+    /* Badge */
+    .badge {
+      display: inline-block;
+      padding: 0.25rem 0.75rem;
+      background-color: var(--gold-light);
+      color: var(--gold-dark);
+      border: 1px solid var(--gold);
+      border-radius: 50px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.75rem;
+    }
+
+    /* -------------------------------------------------------------
+       NAVIGATION
+       ------------------------------------------------------------- */
+    .header-nav {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background-color: var(--white);
+      border-bottom: 1px solid var(--gray-border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 75px;
+    }
+
+    .logo {
+      font-family: var(--font-heading);
+      font-weight: 800;
+      font-size: 1.35rem;
+      color: var(--navy);
+      letter-spacing: -0.02em;
+    }
+
+    .logo span {
+      color: var(--crimson);
+    }
+
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 2.25rem;
+    }
+
+    .nav-list {
+      display: flex;
+      list-style: none;
+      gap: 2rem;
+    }
+
+    .nav-link {
+      font-family: var(--font-heading);
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--navy);
+    }
+
+    .nav-link:hover, .nav-link:focus {
+      color: var(--crimson);
+    }
+
+    .nav-cta-btn {
+      background-color: var(--crimson);
+      color: var(--white);
+      border-radius: 4px;
+      padding: 0.625rem 1.25rem;
+      font-size: 0.875rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      border: none;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .nav-cta-btn:hover {
+      background-color: var(--crimson-hover);
+      transform: translateY(-1px);
+    }
+
+    .nav-toggle {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0.5rem;
+    }
+
+    .nav-toggle svg {
+      width: 24px;
+      height: 24px;
+      fill: var(--navy);
+    }
+
+    /* Mobile Navigation Drawer styles */
+    @media (max-width: 991px) {
+      .nav-toggle {
+        display: block;
+      }
+
+      .nav-menu {
+        position: absolute;
+        top: 75px;
+        left: 0;
+        width: 100%;
+        background-color: var(--white);
+        border-bottom: 1px solid var(--gray-border);
+        flex-direction: column;
+        padding: 1.5rem 0 2rem 0;
+        gap: 1.5rem;
+        box-shadow: var(--shadow-md);
+        display: none;
+      }
+
+      .nav-menu.active {
+        display: flex;
+      }
+
+      .nav-list {
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+        gap: 1.25rem;
+      }
+
+      .nav-link {
+        width: 100%;
+        text-align: center;
+        padding: 0.5rem 0;
+        display: block;
+      }
+    }
+
+    /* -------------------------------------------------------------
+       HERO SECTION
+       ------------------------------------------------------------- */
+    .hero-section {
+      background-color: var(--white);
+      padding: 6rem 0 5rem 0;
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .hero-content {
+      max-width: 680px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      background-color: var(--gold-light);
+      color: var(--navy);
+      border: 1px solid var(--gold);
+      padding: 0.35rem 1rem;
+      border-radius: 50px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .hero-title {
+      font-size: 3rem;
+      font-weight: 800;
+      margin-bottom: 1.25rem;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-title span {
+      color: var(--crimson);
+    }
+
+    .hero-subtitle {
+      font-size: 1.25rem;
+      color: var(--gray-dark);
+      margin-bottom: 2.25rem;
+      font-weight: 500;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .hero-image-container {
+      position: relative;
+    }
+
+    .hero-image-card {
+      background-color: var(--gray-light);
+      border: 1px solid var(--gray-border);
+      border-radius: 12px;
+      padding: 2rem;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+    }
+
+    .hero-image-card::before {
+      content: '';
+      position: absolute;
+      top: -10px;
+      right: -10px;
+      width: 100%;
+      height: 100%;
+      border: 2px solid var(--gold);
+      border-radius: 12px;
+      z-index: -1;
+    }
+
+    .featured-stat-box {
+      background-color: var(--white);
+      border-left: 4px solid var(--crimson);
+      padding: 1.25rem;
+      border-radius: 0 8px 8px 0;
+      margin-bottom: 1.5rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .featured-stat-box h4 {
+      font-size: 1rem;
+      text-transform: uppercase;
+      color: var(--gray-medium);
+      margin-bottom: 0.25rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+    }
+
+    .featured-stat-box p {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 0;
+    }
+
+    @media (max-width: 991px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 3.5rem;
+      }
+      
+      .hero-content {
+        text-align: center;
+        max-width: 100%;
+      }
+
+      .hero-title {
+        font-size: 2.5rem;
+      }
+
+      .hero-btns {
+        justify-content: center;
+      }
+
+      .hero-image-container {
+        max-width: 500px;
+        margin: 0 auto;
+        width: 100%;
+      }
+    }
+
+    /* -------------------------------------------------------------
+       STATS BAR SECTION
+       ------------------------------------------------------------- */
+    .stats-section {
+      background-color: var(--gray-light);
+      padding: 3.5rem 0;
+      border-top: 1px solid var(--gray-border);
+      border-bottom: 1px solid var(--gray-border);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2rem;
+      text-align: center;
+    }
+
+    .stat-card {
+      padding: 1rem;
+    }
+
+    .stat-number {
+      font-family: var(--font-heading);
+      font-size: 2.75rem;
+      font-weight: 800;
+      color: var(--gold);
+      line-height: 1.1;
+      margin-bottom: 0.5rem;
+    }
+
+    .stat-label {
+      font-family: var(--font-heading);
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--navy);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    @media (max-width: 767px) {
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 2.5rem 1.5rem;
+      }
+    }
+
+    /* -------------------------------------------------------------
+       COURSES SECTION
+       ------------------------------------------------------------- */
+    .courses-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+
+    .course-card {
+      background-color: var(--white);
+      border: 1px solid var(--gray-border);
+      border-radius: 8px;
+      padding: 2.5rem 2rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      transition: var(--transition);
+      position: relative;
+    }
+
+    .course-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--gray-border);
+    }
+
+    .course-icon {
+      width: 50px;
+      height: 50px;
+      background-color: var(--gray-light);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .course-icon svg {
+      width: 26px;
+      height: 26px;
+      fill: var(--crimson);
+    }
+
+    .course-name {
+      font-size: 1.35rem;
+      margin-bottom: 1rem;
+      font-weight: 700;
+    }
+
+    .course-description {
+      color: var(--gray-dark);
+      margin-bottom: 2rem;
+      font-size: 0.95rem;
+      flex-grow: 1;
+    }
+
+    .course-price-wrap {
+      margin-bottom: 1.5rem;
+      border-top: 1px solid var(--gray-border);
+      padding-top: 1.25rem;
+    }
+
+    .course-price-label {
+      font-size: 0.8rem;
+      color: var(--gray-medium);
+      text-transform: uppercase;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+    }
+
+    .course-price {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-top: 0.15rem;
+    }
+
+    .course-price span {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--gray-medium);
+    }
+
+    @media (max-width: 991px) {
+      .courses-grid {
+        grid-template-columns: 1fr;
+        max-width: 500px;
+        margin: 0 auto;
+      }
+    }
+
+    /* -------------------------------------------------------------
+       RESULTS WALL SECTION ("OUR ACHIEVERS")
+       ------------------------------------------------------------- */
+    .results-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.75rem;
+    }
+
+    .result-card {
+      background-color: var(--white);
+      border: 1px solid var(--gray-border);
+      border-radius: 10px;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .result-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--gold);
+    }
+
+    .result-photo-container {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      overflow: hidden;
+      margin-bottom: 1.25rem;
+      border: 3px solid var(--white);
+      box-shadow: 0 0 0 3px var(--gold);
+      background-color: var(--gray-light);
+    }
+
+    .result-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .result-name {
+      font-size: 1.1rem;
+      margin-bottom: 0.35rem;
+      font-weight: 700;
+    }
+
+    .result-score {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--crimson);
+      background-color: var(--gold-light);
+      border: 1px solid var(--gold);
+      padding: 0.25rem 0.75rem;
+      border-radius: 50px;
+      display: inline-block;
+      margin-top: 0.5rem;
+    }
+
+    @media (max-width: 991px) {
+      .results-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 480px) {
+      .results-grid {
+        grid-template-columns: 1fr;
+        max-width: 300px;
+        margin: 0 auto;
+      }
+    }
+
+    /* -------------------------------------------------------------
+       FACULTY SECTION
+       ------------------------------------------------------------- */
+    .faculty-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2rem;
+    }
+
+    .faculty-card {
+      background-color: var(--white);
+      border: 1px solid var(--gray-border);
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+    }
+
+    .faculty-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .faculty-photo-container {
+      aspect-ratio: 1;
+      overflow: hidden;
+      background-color: var(--gray-light);
+      border-bottom: 1px solid var(--gray-border);
+    }
+
+    .faculty-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .faculty-info {
+      padding: 1.5rem;
+    }
+
+    .faculty-name {
+      font-size: 1.15rem;
+      margin-bottom: 0.25rem;
+      font-weight: 700;
+    }
+
+    .faculty-subject {
+      font-size: 0.9rem;
+      color: var(--crimson);
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+    }
+
+    .faculty-experience {
+      font-size: 0.85rem;
+      color: var(--gray-medium);
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      border-top: 1px solid var(--gray-border);
+      padding-top: 0.75rem;
+      margin-bottom: 0;
+    }
+
+    .faculty-experience svg {
+      width: 16px;
+      height: 16px;
+      fill: var(--gold);
+    }
+
+    @media (max-width: 991px) {
+      .faculty-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 567px) {
+      .faculty-grid {
+        grid-template-columns: 1fr;
+        max-width: 320px;
+        margin: 0 auto;
+      }
+    }
+
+    /* -------------------------------------------------------------
+       FEES SECTION
+       ------------------------------------------------------------- */
+    .fees-table-container {
+      background-color: var(--white);
+      border: 1px solid var(--gray-border);
+      border-radius: 10px;
+      box-shadow: var(--shadow-md);
+      overflow-x: auto;
+      margin: 0 auto;
+      max-width: 900px;
+    }
+
+    .fees-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      min-width: 600px;
+    }
+
+    .fees-table th, .fees-table td {
+      padding: 1.25rem 1.5rem;
+      border-bottom: 1px solid var(--gray-border);
+    }
+
+    .fees-table th {
+      background-color: var(--gray-light);
+      color: var(--navy);
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .fees-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .fees-table tr:hover td {
+      background-color: #FAFBFC;
+    }
+
+    .fees-course-title {
+      font-weight: 700;
+      color: var(--navy);
+      font-size: 1.05rem;
+    }
+
+    .fees-course-subtitle {
+      font-size: 0.85rem;
+      color: var(--gray-medium);
+      display: block;
+      margin-top: 0.15rem;
+    }
+
+    .fees-value {
+      font-weight: 700;
+      color: var(--crimson);
+      font-size: 1.1rem;
+    }
+
+    .fees-value span {
+      font-size: 0.85rem;
+      color: var(--gray-medium);
+      font-weight: 400;
+    }
+
+    /* -------------------------------------------------------------
+       TESTIMONIALS SECTION
+       ------------------------------------------------------------- */
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+
+    .testimonial-card {
+      background-color: var(--white);
+      border: 1px solid var(--gray-border);
+      border-radius: 8px;
+      padding: 2.25rem 1.75rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .testimonial-quote-icon {
+      font-size: 3rem;
+      line-height: 1;
+      color: var(--gold-light);
+      position: absolute;
+      top: 1rem;
+      left: 1.5rem;
+      font-family: Georgia, serif;
+      z-index: 1;
+      user-select: none;
+    }
+
+    .testimonial-content {
+      position: relative;
+      z-index: 2;
+      font-style: italic;
+      color: var(--gray-dark);
+      font-size: 0.95rem;
+      margin-bottom: 1.5rem;
+      flex-grow: 1;
+    }
+
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 0.875rem;
+      border-top: 1px solid var(--gray-border);
+      padding-top: 1rem;
+    }
+
+    .testimonial-avatar {
+      width: 44px;
+      height: 44px;
+      background-color: var(--navy);
+      color: var(--white);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-family: var(--font-heading);
+      font-size: 0.95rem;
+    }
+
+    .testimonial-meta h4 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 0.1rem;
+    }
+
+    .testimonial-meta p {
+      font-size: 0.8rem;
+      color: var(--gray-medium);
+      margin-bottom: 0;
+      font-weight: 500;
+    }
+
+    @media (max-width: 991px) {
+      .testimonials-grid {
+        grid-template-columns: 1fr;
+        max-width: 500px;
+        margin: 0 auto;
+      }
+    }
+
+    /* -------------------------------------------------------------
+       LOCATION & CONTACT SECTION
+       ------------------------------------------------------------- */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 3.5rem;
+      align-items: start;
+    }
+
+    .contact-info-panel {
+      background-color: var(--white);
+    }
+
+    .contact-heading {
+      font-size: 1.75rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .contact-details {
+      display: flex;
+      flex-direction: column;
+      gap: 1.75rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .contact-item {
+      display: flex;
+      gap: 1.25rem;
+      align-items: flex-start;
+    }
+
+    .contact-item-icon {
+      width: 48px;
+      height: 48px;
+      background-color: var(--gray-light);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border: 1px solid var(--gray-border);
+    }
+
+    .contact-item-icon svg {
+      width: 22px;
+      height: 22px;
+      fill: var(--crimson);
+    }
+
+    .contact-item-content h4 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+    }
+
+    .contact-item-content p {
+      color: var(--gray-dark);
+      font-size: 0.95rem;
+      margin-bottom: 0;
+    }
+
+    .contact-ctas {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .map-container {
+      border: 1px solid var(--gray-border);
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      background-color: var(--gray-light);
+      height: 380px;
+    }
+
+    .map-container iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    @media (max-width: 991px) {
+      .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+      }
+
+      .map-container {
+        height: 320px;
+      }
+    }
+
+    /* -------------------------------------------------------------
+       FOOTER
+       ------------------------------------------------------------- */
+    .footer {
+      background-color: var(--gray-light);
+      border-top: 1px solid var(--gray-border);
+      padding: 4.5rem 0 2rem 0;
+      color: var(--gray-dark);
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 3.5rem;
+      margin-bottom: 3.5rem;
+    }
+
+    .footer-brand h3 {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .footer-brand h3 span {
+      color: var(--crimson);
+    }
+
+    .footer-brand p {
+      font-size: 0.95rem;
+      color: var(--gray-medium);
+      max-width: 320px;
+    }
+
+    .footer-links-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--navy);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 1.25rem;
+    }
+
+    .footer-links-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .footer-links-list a {
+      font-size: 0.95rem;
+      color: var(--gray-dark);
+    }
+
+    .footer-links-list a:hover {
+      color: var(--crimson);
+      padding-left: 4px;
+    }
+
+    .footer-socials {
+      display: flex;
+      gap: 0.75rem;
+    }
+
+    .social-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 4px;
+      background-color: var(--white);
+      border: 1px solid var(--gray-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition);
+    }
+
+    .social-btn:hover {
+      background-color: var(--navy);
+      border-color: var(--navy);
+    }
+
+    .social-btn:hover svg {
+      fill: var(--white);
+    }
+
+    .social-btn svg {
+      width: 18px;
+      height: 18px;
+      fill: var(--navy);
+      transition: var(--transition);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid var(--gray-border);
+      padding-top: 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .copyright {
+      font-size: 0.85rem;
+      color: var(--gray-medium);
+    }
+
+    .credit {
+      font-size: 0.85rem;
+      color: var(--gray-medium);
+    }
+
+    @media (max-width: 767px) {
+      .footer-top {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+      }
+      
+      .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+
+    /* -------------------------------------------------------------
+       FLOATING WHATSAPP BUTTON
+       ------------------------------------------------------------- */
+    .floating-whatsapp {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background-color: #25D366;
+      color: var(--white);
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      transition: var(--transition);
+      border: none;
+      cursor: pointer;
+    }
+
+    .floating-whatsapp:hover {
+      transform: scale(1.1);
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.2);
+    }
+
+    .floating-whatsapp svg {
+      width: 32px;
+      height: 32px;
+      fill: var(--white);
+    }
+
+    @media (max-width: 767px) {
+      .floating-whatsapp {
+        bottom: 16px;
+        right: 16px;
+        width: 50px;
+        height: 50px;
+      }
+      .floating-whatsapp svg {
+        width: 26px;
+        height: 26px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- -------------------------------------------------------------
+       1. NAVIGATION BAR
+       ------------------------------------------------------------- -->
+  <header class="header-nav" role="banner">
+    <div class="container nav-container">
+      <a href="#" class="logo" aria-label="Go to [ACADEMY_NAME] home">
+        [ACADEMY_NAME]
+      </a>
+      
+      <!-- Hamburger Toggle Button -->
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Toggle Navigation Menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/>
+        </svg>
+      </button>
+
+      <!-- Nav Links -->
+      <nav class="nav-menu" id="navLinks" role="navigation">
+        <ul class="nav-list">
+          <li><a href="#courses" class="nav-link">Courses</a></li>
+          <li><a href="#results" class="nav-link">Results</a></li>
+          <li><a href="#faculty" class="nav-link">Faculty</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+        <a href="https://wa.me/[PHONE_NUMBER]" class="nav-cta-btn" target="_blank" rel="noopener noreferrer" aria-label="Enquire on WhatsApp">
+          <!-- WhatsApp Icon -->
+          <svg style="width:16px; height:16px; fill:currentColor;" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12.012 2c-5.506 0-9.989 4.478-9.99 9.984a9.96 9.96 0 0 0 1.333 4.982L2 22l5.185-1.359a9.923 9.923 0 0 0 4.825 1.246h.004c5.507 0 9.99-4.474 9.991-9.985A9.988 9.988 0 0 0 12.012 2zm5.723 14.186c-.234.657-1.154 1.206-1.782 1.282-.576.07-1.332.078-2.115-.17a10.024 10.024 0 0 1-4.227-2.529 11.2 11.2 0 0 1-2.909-3.791c-.347-.59-.556-1.272-.556-1.986 0-1.503.785-2.24 1.066-2.522.28-.282.625-.353.834-.353.209 0 .418.002.6.012.193.01.442-.073.693.53.25.603.856 2.083.93 2.233.074.15.123.324.024.521-.098.197-.148.32-.296.492-.148.173-.311.385-.443.517-.147.147-.3.308-.13.597.17.288.756 1.245 1.62 2.014.863.769 1.59 1.008 1.884 1.152.296.145.467.12.64.022.172-.097.739-.858.936-1.152.197-.295.394-.247.665-.148.271.1.1.722 1.724 1.527.27.135.45.203.524.328.074.125.074.723-.16 1.38z"/>
+          </svg>
+          Enquire on WhatsApp
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main role="main">
+
+    <!-- -------------------------------------------------------------
+         2. HERO SECTION
+         ------------------------------------------------------------- -->
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-badge">Rajahmundry's Trusted Academy</div>
+          <h1 class="hero-title">Admissions Open — <span>[ACADEMIC_YEAR] Batch</span></h1>
+          <p class="hero-subtitle">
+            [STUDENTS_COUNT]+ students mentored · <strong>[TOP_RANK]</strong> this year
+          </p>
+          <div class="hero-btns">
+            <a href="https://wa.me/[PHONE_NUMBER]" class="btn btn-primary" target="_blank" rel="noopener noreferrer" aria-label="Enquire on WhatsApp">
+              <svg style="width:20px; height:20px; fill:currentColor;" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12.012 2c-5.506 0-9.989 4.478-9.99 9.984a9.96 9.96 0 0 0 1.333 4.982L2 22l5.185-1.359a9.923 9.923 0 0 0 4.825 1.246h.004c5.507 0 9.99-4.474 9.991-9.985A9.988 9.988 0 0 0 12.012 2zm5.723 14.186c-.234.657-1.154 1.206-1.782 1.282-.576.07-1.332.078-2.115-.17a10.024 10.024 0 0 1-4.227-2.529 11.2 11.2 0 0 1-2.909-3.791c-.347-.59-.556-1.272-.556-1.986 0-1.503.785-2.24 1.066-2.522.28-.282.625-.353.834-.353.209 0 .418.002.6.012.193.01.442-.073.693.53.25.603.856 2.083.93 2.233.074.15.123.324.024.521-.098.197-.148.32-.296.492-.148.173-.311.385-.443.517-.147.147-.3.308-.13.597.17.288.756 1.245 1.62 2.014.863.769 1.59 1.008 1.884 1.152.296.145.467.12.64.022.172-.097.739-.858.936-1.152.197-.295.394-.247.665-.148.271.1.1.722 1.724 1.527.27.135.45.203.524.328.074.125.074.723-.16 1.38z"/>
+              </svg>
+              Enquire on WhatsApp
+            </a>
+            <a href="tel:[PHONE_NUMBER]" class="btn btn-outline" aria-label="Call Academy Now">
+              <svg style="width:18px; height:18px; fill:currentColor;" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+              </svg>
+              Call Now
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-image-container">
+          <div class="hero-image-card">
+            <div class="featured-stat-box">
+              <h4>Proven Success</h4>
+              <p>[TOP_RANK] in Andhra Pradesh</p>
+            </div>
+            <div class="featured-stat-box" style="margin-bottom: 0;">
+              <h4>Batch Strength</h4>
+              <p>Limited Seats per Classroom</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- -------------------------------------------------------------
+         3. STATS BAR
+         ------------------------------------------------------------- -->
+    <section class="stats-section" aria-label="Key Achievements">
+      <div class="container">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-number">[YEARS_RUNNING]+</div>
+            <div class="stat-label">Years of Excellence</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">[STUDENTS_COUNT]+</div>
+            <div class="stat-label">Students Mentored</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">[TOP_RANK]</div>
+            <div class="stat-label">Top Performance</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">[FACULTY_COUNT]+</div>
+            <div class="stat-label">Expert Faculty</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- -------------------------------------------------------------
+         4. COURSES OFFERED
+         ------------------------------------------------------------- -->
+    <section id="courses" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="badge">Curriculum</span>
+          <h2 class="section-title">Programs Offered</h2>
+          <p class="section-subtitle">Comprehensive training designed for academic success and competitive exam preparation.</p>
+        </div>
+
+        <div class="courses-grid">
+          <!-- Course 1 -->
+          <article class="course-card">
+            <div class="course-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3zm0 13.5L4.75 12.5 12 16.5l7.25-4L12 16.5z"/>
+              </svg>
+            </div>
+            <h3 class="course-name">Foundation (Class 6–10)</h3>
+            <p class="course-description">
+              Building conceptual clarity in Mathematics, Physics, Chemistry, and Biology to prepare students for higher-grade curricula.
+            </p>
+            <div class="course-price-wrap">
+              <div class="course-price-label">Fee Structure</div>
+              <div class="course-price">₹[FEE]<span>/month</span></div>
+            </div>
+            <a href="https://wa.me/[PHONE_NUMBER]?text=I%20am%20interested%20in%20Foundation%20Class%206-10" class="btn btn-primary btn-sm" target="_blank" rel="noopener noreferrer" aria-label="Enquire about Foundation Course">Enquire Now</a>
+          </article>
+
+          <!-- Course 2 -->
+          <article class="course-card">
+            <div class="course-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6zm16-4H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H8V4h12v12z"/>
+              </svg>
+            </div>
+            <h3 class="course-name">Intermediate (Class 11–12)</h3>
+            <p class="course-description">
+              Rigorous preparation aligned with the Board of Intermediate Education curriculum, laying strong foundations for future targets.
+            </p>
+            <div class="course-price-wrap">
+              <div class="course-price-label">Fee Structure</div>
+              <div class="course-price">₹[FEE]<span>/month</span></div>
+            </div>
+            <a href="https://wa.me/[PHONE_NUMBER]?text=I%20am%20interested%20in%20Intermediate%20Class%2011-12" class="btn btn-primary btn-sm" target="_blank" rel="noopener noreferrer" aria-label="Enquire about Intermediate Course">Enquire Now</a>
+          </article>
+
+          <!-- Course 3 -->
+          <article class="course-card">
+            <div class="course-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82zM12 3L1 9l11 6 9-4.91V17h2V9L12 3z"/>
+              </svg>
+            </div>
+            <h3 class="course-name">Competitive Exams (EAMCET / JEE / NEET)</h3>
+            <p class="course-description">
+              Expert-led coaching focused on problem-solving speed, accuracy, mock test series, and personalized competitive guidance.
+            </p>
+            <div class="course-price-wrap">
+              <div class="course-price-label">Fee Structure</div>
+              <div class="course-price">₹[FEE]<span>/month</span></div>
+            </div>
+            <a href="https://wa.me/[PHONE_NUMBER]?text=I%20am%20interested%20in%20Competitive%20Exams" class="btn btn-primary btn-sm" target="_blank" rel="noopener noreferrer" aria-label="Enquire about Competitive Exams Course">Enquire Now</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- -------------------------------------------------------------
+         5. RESULTS WALL ("OUR ACHIEVERS")
+         ------------------------------------------------------------- -->
+    <section id="results" class="section section-bg-light">
+      <div class="container">
+        <div class="section-header">
+          <span class="badge">Hall of Fame</span>
+          <h2 class="section-title">Our Achievers</h2>
+          <p class="section-subtitle">Celebrating the dedication and stellar achievements of our outstanding students in competitive examinations.</p>
+        </div>
+
+        <div class="results-grid">
+          <!-- Card 1 -->
+          <div class="result-card">
+            <div class="result-photo-container">
+              <img src="https://placehold.co/120x120?text=Photo" alt="[STUDENT_NAME]" class="result-photo" width="120" height="120" loading="lazy">
+            </div>
+            <h3 class="result-name">[STUDENT_NAME]</h3>
+            <span class="result-score">[RANK_OR_SCORE]</span>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="result-card">
+            <div class="result-photo-container">
+              <img src="https://placehold.co/120x120?text=Photo" alt="[STUDENT_NAME]" class="result-photo" width="120" height="120" loading="lazy">
+            </div>
+            <h3 class="result-name">[STUDENT_NAME]</h3>
+            <span class="result-score">[RANK_OR_SCORE]</span>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="result-card">
+            <div class="result-photo-container">
+              <img src="https://placehold.co/120x120?text=Photo" alt="[STUDENT_NAME]" class="result-photo" width="120" height="120" loading="lazy">
+            </div>
+            <h3 class="result-name">[STUDENT_NAME]</h3>
+            <span class="result-score">[RANK_OR_SCORE]</span>
+          </div>
+
+          <!-- Card 4 -->
+          <div class="result-card">
+            <div class="result-photo-container">
+              <img src="https://placehold.co/120x120?text=Photo" alt="[STUDENT_NAME]" class="result-photo" width="120" height="120" loading="lazy">
+            </div>
+            <h3 class="result-name">[STUDENT_NAME]</h3>
+            <span class="result-score">[RANK_OR_SCORE]</span>
+          </div>
+
+          <!-- Card 5 -->
+          <div class="result-card">
+            <div class="result-photo-container">
+              <img src="https://placehold.co/120x120?text=Photo" alt="[STUDENT_NAME]" class="result-photo" width="120" height="120" loading="lazy">
+            </div>
+            <h3 class="result-name">[STUDENT_NAME]</h3>
+            <span class="result-score">[RANK_OR_SCORE]</span>
+          </div>
+
+          <!-- Card 6 -->
+          <div class="result-card">
+            <div class="result-photo-container">
+              <img src="https://placehold.co/120x120?text=Photo" alt="[STUDENT_NAME]" class="result-photo" width="120" height="120" loading="lazy">
+            </div>
+            <h3 class="result-name">[STUDENT_NAME]</h3>
+            <span class="result-score">[RANK_OR_SCORE]</span>
+          </div>
+
+          <!-- Card 7 -->
+          <div class="result-card">
+            <div class="result-photo-container">
+              <img src="https://placehold.co/120x120?text=Photo" alt="[STUDENT_NAME]" class="result-photo" width="120" height="120" loading="lazy">
+            </div>
+            <h3 class="result-name">[STUDENT_NAME]</h3>
+            <span class="result-score">[RANK_OR_SCORE]</span>
+          </div>
+
+          <!-- Card 8 -->
+          <div class="result-card">
+            <div class="result-photo-container">
+              <img src="https://placehold.co/120x120?text=Photo" alt="[STUDENT_NAME]" class="result-photo" width="120" height="120" loading="lazy">
+            </div>
+            <h3 class="result-name">[STUDENT_NAME]</h3>
+            <span class="result-score">[RANK_OR_SCORE]</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- -------------------------------------------------------------
+         6. FACULTY SECTION
+         ------------------------------------------------------------- -->
+    <section id="faculty" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="badge">Mentors</span>
+          <h2 class="section-title">Our Expert Faculty</h2>
+          <p class="section-subtitle">Experienced subject specialists dedicated to nurturing young minds and unlocking potential.</p>
+        </div>
+
+        <div class="faculty-grid">
+          <!-- Mentor 1 -->
+          <div class="faculty-card">
+            <div class="faculty-photo-container">
+              <img src="https://placehold.co/300x300?text=Faculty" alt="[FACULTY_NAME]" class="faculty-photo" width="300" height="300" loading="lazy">
+            </div>
+            <div class="faculty-info">
+              <h3 class="faculty-name">[FACULTY_NAME]</h3>
+              <p class="faculty-subject">[SUBJECT] Faculty</p>
+              <p class="faculty-experience">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                [YEARS_RUNNING]+ Years Experience
+              </p>
+            </div>
+          </div>
+
+          <!-- Mentor 2 -->
+          <div class="faculty-card">
+            <div class="faculty-photo-container">
+              <img src="https://placehold.co/300x300?text=Faculty" alt="[FACULTY_NAME]" class="faculty-photo" width="300" height="300" loading="lazy">
+            </div>
+            <div class="faculty-info">
+              <h3 class="faculty-name">[FACULTY_NAME]</h3>
+              <p class="faculty-subject">[SUBJECT] Faculty</p>
+              <p class="faculty-experience">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                [YEARS_RUNNING]+ Years Experience
+              </p>
+            </div>
+          </div>
+
+          <!-- Mentor 3 -->
+          <div class="faculty-card">
+            <div class="faculty-photo-container">
+              <img src="https://placehold.co/300x300?text=Faculty" alt="[FACULTY_NAME]" class="faculty-photo" width="300" height="300" loading="lazy">
+            </div>
+            <div class="faculty-info">
+              <h3 class="faculty-name">[FACULTY_NAME]</h3>
+              <p class="faculty-subject">[SUBJECT] Faculty</p>
+              <p class="faculty-experience">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                [YEARS_RUNNING]+ Years Experience
+              </p>
+            </div>
+          </div>
+
+          <!-- Mentor 4 -->
+          <div class="faculty-card">
+            <div class="faculty-photo-container">
+              <img src="https://placehold.co/300x300?text=Faculty" alt="[FACULTY_NAME]" class="faculty-photo" width="300" height="300" loading="lazy">
+            </div>
+            <div class="faculty-info">
+              <h3 class="faculty-name">[FACULTY_NAME]</h3>
+              <p class="faculty-subject">[SUBJECT] Faculty</p>
+              <p class="faculty-experience">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                [YEARS_RUNNING]+ Years Experience
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- -------------------------------------------------------------
+         7. FEES STRUCTURE
+         ------------------------------------------------------------- -->
+    <section id="fees" class="section section-bg-light">
+      <div class="container">
+        <div class="section-header">
+          <span class="badge">Transparency First</span>
+          <h2 class="section-title">Fee Structure</h2>
+          <p class="section-subtitle">Honest, straightforward billing without hidden costs or long-term dynamic locks.</p>
+        </div>
+
+        <div class="fees-table-container">
+          <table class="fees-table" aria-label="Course Fee Matrix">
+            <thead>
+              <tr>
+                <th scope="col">Course Details</th>
+                <th scope="col">Curriculum Coverage</th>
+                <th scope="col">Monthly Tuition Fee</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <span class="fees-course-title">Foundation batch</span>
+                  <span class="fees-course-subtitle">Class 6 to Class 10</span>
+                </td>
+                <td>Mathematics, Physics, Chemistry, Biology + Basic Aptitude</td>
+                <td>
+                  <span class="fees-value">₹[FEE] <span>/ month</span></span>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <span class="fees-course-title">Intermediate Course</span>
+                  <span class="fees-course-subtitle">Class 11 & Class 12 / Board Only</span>
+                </td>
+                <td>State Board / CBSE Syllabus with complete study material</td>
+                <td>
+                  <span class="fees-value">₹[FEE] <span>/ month</span></span>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <span class="fees-course-title">Competitive Focus</span>
+                  <span class="fees-course-subtitle">EAMCET / JEE / NEET Intensive</span>
+                </td>
+                <td>Full coaching, standard testing sequences, Ranker batches</td>
+                <td>
+                  <span class="fees-value">₹[FEE] <span>/ month</span></span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- -------------------------------------------------------------
+         8. TESTIMONIALS
+         ------------------------------------------------------------- -->
+    <section id="testimonials" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="badge">Success Stories</span>
+          <h2 class="section-title">What Parents & Students Say</h2>
+          <p class="section-subtitle">Real feedback from local families in Rajahmundry who trusted us with their academic journey.</p>
+        </div>
+
+        <div class="testimonials-grid">
+          <!-- Testimonial 1 -->
+          <div class="testimonial-card">
+            <span class="testimonial-quote-icon" aria-hidden="true">“</span>
+            <blockquote class="testimonial-content">
+              "[TESTIMONIAL_CONTENT_PLACEHOLDER_1]"
+            </blockquote>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar" aria-hidden="true">[INITIALS]</div>
+              <div class="testimonial-meta">
+                <cite class="testimonial-name">[TESTIMONIAL_NAME]</cite>
+                <p>[TESTIMONIAL_RELATIONSHIP]</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Testimonial 2 -->
+          <div class="testimonial-card">
+            <span class="testimonial-quote-icon" aria-hidden="true">“</span>
+            <blockquote class="testimonial-content">
+              "[TESTIMONIAL_CONTENT_PLACEHOLDER_2]"
+            </blockquote>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar" aria-hidden="true">[INITIALS]</div>
+              <div class="testimonial-meta">
+                <cite class="testimonial-name">[TESTIMONIAL_NAME]</cite>
+                <p>[TESTIMONIAL_RELATIONSHIP]</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Testimonial 3 -->
+          <div class="testimonial-card">
+            <span class="testimonial-quote-icon" aria-hidden="true">“</span>
+            <blockquote class="testimonial-content">
+              "[TESTIMONIAL_CONTENT_PLACEHOLDER_3]"
+            </blockquote>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar" aria-hidden="true">[INITIALS]</div>
+              <div class="testimonial-meta">
+                <cite class="testimonial-name">[TESTIMONIAL_NAME]</cite>
+                <p>[TESTIMONIAL_RELATIONSHIP]</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- -------------------------------------------------------------
+         9. LOCATION & CONTACT
+         ------------------------------------------------------------- -->
+    <section id="contact" class="section section-bg-light">
+      <div class="container">
+        <div class="section-header">
+          <span class="badge">Visit Us</span>
+          <h2 class="section-title">Get In Touch</h2>
+          <p class="section-subtitle">Visit our classrooms in Rajahmundry or connect with us directly over WhatsApp or Phone.</p>
+        </div>
+
+        <div class="contact-grid">
+          <!-- Info Details -->
+          <div class="contact-info-panel">
+            <h3 class="contact-heading">Contact Information</h3>
+            <div class="contact-details">
+              <!-- Item 1: Address -->
+              <div class="contact-item">
+                <div class="contact-item-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                  </svg>
+                </div>
+                <div class="contact-item-content">
+                  <h4>Academy Campus Address</h4>
+                  <p>[ADDRESS]</p>
+                </div>
+              </div>
+
+              <!-- Item 2: Phone -->
+              <div class="contact-item">
+                <div class="contact-item-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+                  </svg>
+                </div>
+                <div class="contact-item-content">
+                  <h4>Phone Number</h4>
+                  <p>[PHONE_NUMBER]</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="contact-ctas">
+              <a href="https://wa.me/[PHONE_NUMBER]" class="btn btn-primary" target="_blank" rel="noopener noreferrer" aria-label="Enquire on WhatsApp">
+                <svg style="width:20px; height:20px; fill:currentColor;" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12.012 2c-5.506 0-9.989 4.478-9.99 9.984a9.96 9.96 0 0 0 1.333 4.982L2 22l5.185-1.359a9.923 9.923 0 0 0 4.825 1.246h.004c5.507 0 9.99-4.474 9.991-9.985A9.988 9.988 0 0 0 12.012 2zm5.723 14.186c-.234.657-1.154 1.206-1.782 1.282-.576.07-1.332.078-2.115-.17a10.024 10.024 0 0 1-4.227-2.529 11.2 11.2 0 0 1-2.909-3.791c-.347-.59-.556-1.272-.556-1.986 0-1.503.785-2.24 1.066-2.522.28-.282.625-.353.834-.353.209 0 .418.002.6.012.193.01.442-.073.693.53.25.603.856 2.083.93 2.233.074.15.123.324.024.521-.098.197-.148.32-.296.492-.148.173-.311.385-.443.517-.147.147-.3.308-.13.597.17.288.756 1.245 1.62 2.014.863.769 1.59 1.008 1.884 1.152.296.145.467.12.64.022.172-.097.739-.858.936-1.152.197-.295.394-.247.665-.148.271.1.1.722 1.724 1.527.27.135.45.203.524.328.074.125.074.723-.16 1.38z"/>
+                </svg>
+                Enquire on WhatsApp
+              </a>
+              <a href="tel:[PHONE_NUMBER]" class="btn btn-outline" aria-label="Call Academy Campus">Call Office</a>
+            </div>
+          </div>
+
+          <!-- Maps Iframe Placeholder -->
+          <div class="map-container">
+            <!-- Loading real map query for Rajahmundry town, Andhra Pradesh for premium visuals -->
+            <iframe 
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d61073.49880155209!2d81.74323719889417!3d17.000746973686866!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a37a3e878598177%3A0x9599ef7fa9303c7a!2sRajahmundry%2C%20Andhra%20Pradesh!5e0!3m2!1sen!2sin!4v1718720000000!5m2!1sen!2sin" 
+              title="Interactive map of Rajahmundry campus location"
+              allowfullscreen="" 
+              loading="lazy" 
+              referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- -------------------------------------------------------------
+       10. FOOTER
+       ------------------------------------------------------------- -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <h3>[ACADEMY_NAME]</h3>
+          <p>[TAGLINE]</p>
+        </div>
+        <div>
+          <h4 class="footer-links-title">Quick Links</h4>
+          <ul class="footer-links-list">
+            <li><a href="#courses">Our Courses</a></li>
+            <li><a href="#results">Results Wall</a></li>
+            <li><a href="#faculty">Expert Mentors</a></li>
+            <li><a href="#fees">Tuition Fees</a></li>
+            <li><a href="#contact">Campus Location</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-links-title">Follow Us</h4>
+          <p style="font-size:0.9rem; color:var(--gray-medium); margin-bottom:1rem;">Stay updated with notifications and student achievements.</p>
+          <div class="footer-socials">
+            <!-- Social Link Placeholders -->
+            <a href="#" class="social-btn" aria-label="Facebook Page Link">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm13 2h-2.5A3.5 3.5 0 0 0 12 8.5V11h-2v3h2v7h3v-7h3v-3h-3V9a1 1 0 0 1 1-1h2V5z"/></svg>
+            </a>
+            <a href="#" class="social-btn" aria-label="Instagram Profile Link">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.051.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+            </a>
+            <a href="#" class="social-btn" aria-label="YouTube Channel Link">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.163a3.003 3.003 0 0 0-2.11-2.11C19.518 3.545 12 3.545 12 3.545s-7.518 0-9.388.507a3.003 3.003 0 0 0-2.11 2.11C0 8.033 0 12 0 12s0 3.967.502 5.837a3.003 3.003 0 0 0 2.11 2.11c1.87.507 9.388.507 9.388.507s7.518 0 9.388-.507a3.003 3.003 0 0 0 2.11-2.11C24 15.967 24 12 24 12s0-3.967-.502-5.837zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="copyright">
+          &copy; 2026 [ACADEMY_NAME]. All Rights Reserved. Admissions open for [ACADEMIC_YEAR] batch.
+        </p>
+        <p class="credit">
+          Designed for coaching academies in Rajahmundry, AP
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- -------------------------------------------------------------
+       11. FLOATING WHATSAPP BUTTON
+       ------------------------------------------------------------- -->
+  <a href="https://wa.me/[PHONE_NUMBER]" class="floating-whatsapp" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
+    <!-- Large WhatsApp SVG -->
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12.012 2c-5.506 0-9.989 4.478-9.99 9.984a9.96 9.96 0 0 0 1.333 4.982L2 22l5.185-1.359a9.923 9.923 0 0 0 4.825 1.246h.004c5.507 0 9.99-4.474 9.991-9.985A9.988 9.988 0 0 0 12.012 2zm5.723 14.186c-.234.657-1.154 1.206-1.782 1.282-.576.07-1.332.078-2.115-.17a10.024 10.024 0 0 1-4.227-2.529 11.2 11.2 0 0 1-2.909-3.791c-.347-.59-.556-1.272-.556-1.986 0-1.503.785-2.24 1.066-2.522.28-.282.625-.353.834-.353.209 0 .418.002.6.012.193.01.442-.073.693.53.25.603.856 2.083.93 2.233.074.15.123.324.024.521-.098.197-.148.32-.296.492-.148.173-.311.385-.443.517-.147.147-.3.308-.13.597.17.288.756 1.245 1.62 2.014.863.769 1.59 1.008 1.884 1.152.296.145.467.12.64.022.172-.097.739-.858.936-1.152.197-.295.394-.247.665-.148.271.1.1.722 1.724 1.527.27.135.45.203.524.328.074.125.074.723-.16 1.38z"/>
+    </svg>
+  </a>
+
+  <!-- -------------------------------------------------------------
+       VANILLA JAVASCRIPT FOR DYNAMIC ACTIONS
+       ------------------------------------------------------------- -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Mobile Navigation Menu Toggle
+      const navToggle = document.getElementById('navToggle');
+      const navLinks = document.getElementById('navLinks');
+
+      if (navToggle && navLinks) {
+        navToggle.addEventListener('click', () => {
+          const isActive = navLinks.classList.toggle('active');
+          navToggle.setAttribute('aria-expanded', isActive ? 'true' : 'false');
+        });
+
+        // Close menu drawer when any navigation link is clicked
+        const navAnchorLinks = navLinks.querySelectorAll('.nav-link');
+        navAnchorLinks.forEach(link => {
+          link.addEventListener('click', () => {
+            navLinks.classList.remove('active');
+            navToggle.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+    });
+  </script>
+</body>
+</html>
